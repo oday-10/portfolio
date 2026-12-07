@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { backendSkills, frontendSkills, icon } from "./data";
 import type { Tech } from "./data";
 import { Reveal, SectionTitle } from "./Reveal";
+import { useLanguage } from "../../lib/LanguageContext"; // 👈 استيراد مزود اللغة
 
 function Group({ title, items }: { title: string; items: Array<Tech> }): ReactNode {
   return (
@@ -20,11 +21,16 @@ function Group({ title, items }: { title: string; items: Array<Tech> }): ReactNo
 }
 
 export function Skills(): ReactNode {
+  const { lang } = useLanguage(); // 👈 استخدام اللغة الحالية
   const all = [...backendSkills, ...frontendSkills];
+
   return (
     <section id="skills" className="py-28">
       <div className="mx-auto max-w-6xl px-6">
-        <SectionTitle kicker="Tech Stack" title="المهارات التقنية" />
+        <SectionTitle 
+          kicker="Tech Stack" 
+          title={lang === "ar" ? "المهارات التقنية" : "Technical Skills"} 
+        />
       </div>
       <div dir="ltr" className="marquee-mask mb-16 overflow-hidden">
         <div className="marquee flex w-max gap-6">
@@ -37,8 +43,18 @@ export function Skills(): ReactNode {
         </div>
       </div>
       <div className="mx-auto grid max-w-6xl gap-8 px-6 md:grid-cols-2">
-        <Reveal><Group title="الواجهة الخلفية — Backend" items={backendSkills} /></Reveal>
-        <Reveal delay={150}><Group title="الواجهة الأمامية — Frontend" items={frontendSkills} /></Reveal>
+        <Reveal>
+          <Group 
+            title={lang === "ar" ? "الواجهة الخلفية — Backend" : "Backend"} 
+            items={backendSkills} 
+          />
+        </Reveal>
+        <Reveal delay={150}>
+          <Group 
+            title={lang === "ar" ? "الواجهة الأمامية — Frontend" : "Frontend"} 
+            items={frontendSkills} 
+          />
+        </Reveal>
       </div>
     </section>
   );

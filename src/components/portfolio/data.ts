@@ -28,8 +28,8 @@ export const frontendSkills: Array<Tech> = [
 ];
 
 export const navLinks = [
-  { id: "projects", label: "المشاريع" },
-  { id: "skills", label: "المهارات" },
-  { id: "about", label: "عنّي" },
-  { id: "contact", label: "تواصل" },
+  { id: "projects", label: "المشاريع", labelEn: "Projects" },
+  { id: "skills", label: "المهارات", labelEn: "Skills" },
+  { id: "about", label: "عنّي", labelEn: "About" },
+  { id: "contact", label: "تواصل", labelEn: "Contact" },
 ];

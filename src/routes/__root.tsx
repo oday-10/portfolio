@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { LanguageProvider, useLanguage } from "../lib/LanguageContext"; // 👈 استيراد useLanguage
 
 function NotFoundComponent() {
   return (
@@ -122,8 +123,20 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <LanguageProvider>
+        <LanguageEffect /> {/* 👈 مكون جديد لتغيير الاتجاه */}
+        <Outlet />
+      </LanguageProvider>
     </QueryClientProvider>
   );
+}
+
+// 👇 مكون جديد يغير اتجاه الصفحة ولغة HTML بناءً على اللغة الحالية
+function LanguageEffect() {
+  const { lang } = useLanguage();
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  }, [lang]);
+  return null;
 }

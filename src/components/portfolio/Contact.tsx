@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { ReactNode, SyntheticEvent } from "react";
 import { Mail, Send } from "lucide-react";
 import { Reveal, SectionTitle } from "./Reveal";
+import { useLanguage } from "../../lib/LanguageContext"; // 👈 استيراد مزود اللغة
 
 // 👇 أيقونة LinkedIn المخصصة
 function LinkedinIcon({ className }: { className?: string }) {
@@ -20,6 +21,7 @@ const socials = [
 const field = "w-full rounded-xl border border-border bg-background/50 px-4 py-3 outline-hidden transition-colors focus:border-primary";
 
 export function Contact(): ReactNode {
+  const { lang } = useLanguage(); // 👈 استخدام اللغة الحالية
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
   const onSubmit = async (e: SyntheticEvent<HTMLFormElement>): Promise<void> => {
@@ -30,7 +32,6 @@ export function Contact(): ReactNode {
     const formData = new FormData(form);
 
     try {
-      // 👇 رابط Formspree الخاص بك
       const response = await fetch("https://formspree.io/f/xljneqnq", {
         method: "POST",
         body: formData,
@@ -50,19 +51,28 @@ export function Contact(): ReactNode {
 
   return (
     <section id="contact" className="mx-auto max-w-3xl px-6 py-28">
-      <SectionTitle kicker="Get In Touch" title="لنعمل معاً" />
+      <SectionTitle 
+        kicker="Get In Touch" 
+        title={lang === "ar" ? "لنعمل معاً" : "Let's Work Together"} 
+      />
       <Reveal>
         <form onSubmit={onSubmit} className="glass space-y-5 rounded-3xl p-8 md:p-10">
           <label className="block">
-            <span className="mb-2 block text-sm text-muted-foreground">الاسم</span>
+            <span className="mb-2 block text-sm text-muted-foreground">
+              {lang === "ar" ? "الاسم" : "Name"}
+            </span>
             <input required name="name" className={field} />
           </label>
           <label className="block">
-            <span className="mb-2 block text-sm text-muted-foreground">البريد الإلكتروني</span>
+            <span className="mb-2 block text-sm text-muted-foreground">
+              {lang === "ar" ? "البريد الإلكتروني" : "Email"}
+            </span>
             <input required type="email" name="email" dir="ltr" className={field} />
           </label>
           <label className="block">
-            <span className="mb-2 block text-sm text-muted-foreground">الرسالة</span>
+            <span className="mb-2 block text-sm text-muted-foreground">
+              {lang === "ar" ? "الرسالة" : "Message"}
+            </span>
             <textarea required name="message" rows={5} className={field} />
           </label>
           
@@ -72,17 +82,19 @@ export function Contact(): ReactNode {
             className="btn-gold flex w-full items-center justify-center gap-2 rounded-xl py-4 font-semibold disabled:opacity-50"
           >
             <Send className="size-4" /> 
-            {status === "sending" ? "جاري الإرسال..." : "إرسال"}
+            {status === "sending" 
+              ? (lang === "ar" ? "جاري الإرسال..." : "Sending...") 
+              : (lang === "ar" ? "إرسال" : "Send")}
           </button>
 
           {status === "success" && (
             <p role="status" className="text-center text-sm text-primary">
-              شكراً لك! تم استلام رسالتك وسأرد قريباً.
+              {lang === "ar" ? "شكراً لك! تم استلام رسالتك وسأرد قريباً." : "Thank you! Your message has been received and I will reply soon."}
             </p>
           )}
           {status === "error" && (
             <p role="status" className="text-center text-sm text-destructive">
-              حدث خطأ أثناء الإرسال. يرجى المحاولة مرة أخرى أو التواصل عبر البريد مباشرة.
+              {lang === "ar" ? "حدث خطأ أثناء الإرسال. يرجى المحاولة مرة أخرى أو التواصل عبر البريد مباشرة." : "An error occurred while sending. Please try again or contact me directly via email."}
             </p>
           )}
         </form>

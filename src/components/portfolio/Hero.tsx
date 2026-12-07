@@ -1,7 +1,10 @@
 import type { ReactNode } from "react";
 import { heroStack, icon } from "./data";
+import { useLanguage } from "../../lib/LanguageContext"; // 👈 استيراد مزود اللغة
 
 export function Hero(): ReactNode {
+  const { lang } = useLanguage(); // 👈 استخدام اللغة الحالية
+
   return (
     <section id="home" className="relative flex min-h-screen items-center overflow-hidden pt-24">
       <div className="pointer-events-none absolute inset-0 bg-hero" />
@@ -29,22 +32,27 @@ export function Hero(): ReactNode {
       </div>
       <div className="relative mx-auto max-w-5xl px-6 text-center">
         <p className="animate-in fade-in slide-in-from-bottom-4 duration-1000 glass mx-auto mb-8 w-fit rounded-full px-5 py-2 text-sm text-primary">
-          ✦ متاح لمشاريع جديدة
+          {lang === "ar" ? "✦ متاح لمشاريع جديدة" : "✦ Available for new projects"}
         </p>
         <h1 dir="ltr" className="animate-in fade-in slide-in-from-bottom-6 duration-1000 font-display text-5xl leading-tight font-bold md:text-7xl lg:text-8xl">
           <span className="text-gradient-gold">Oday Shkir</span>
-          <span className="mt-2 block text-3xl font-medium text-foreground/90 md:text-5xl">Full-Stack Developer</span>
+          <span className="mt-2 block text-3xl font-medium text-foreground/90 md:text-5xl">
+            {lang === "ar" ? "مطور ويب متكامل" : "Full-Stack Developer"}
+          </span>
         </h1>
         <p className="animate-in fade-in duration-1000 mx-auto mt-8 max-w-2xl text-lg text-muted-foreground md:text-xl">
-          أبني تجارب رقمية فاخرة باستخدام <span dir="ltr" className="text-primary">Django</span> و{" "}
-          <span dir="ltr" className="text-primary">React</span>
+          {lang === "ar" ? (
+            <>أبني تجارب رقمية فاخرة باستخدام <span dir="ltr" className="text-primary">Django</span> و{" "}<span dir="ltr" className="text-primary">React</span></>
+          ) : (
+            <>I build premium digital experiences using <span dir="ltr" className="text-primary">Django</span> & <span dir="ltr" className="text-primary">React</span></>
+          )}
         </p>
         <div className="mt-12 flex flex-wrap justify-center gap-4">
           <a href="#projects" className="btn-gold rounded-full px-8 py-4 font-semibold">
-            شاهد أعمالي
+            {lang === "ar" ? "شاهد أعمالي" : "View My Work"}
           </a>
           <a href="#contact" className="glass rounded-full px-8 py-4 font-semibold transition-colors hover:border-primary hover:text-primary">
-            تواصل معي
+            {lang === "ar" ? "تواصل معي" : "Contact Me"}
           </a>
         </div>
       </div>

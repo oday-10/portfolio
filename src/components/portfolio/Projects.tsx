@@ -81,7 +81,7 @@ export function Projects(): ReactNode {
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#" className="btn-gold inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold">
+              <a href="https://perfume-shop-cwmj.onrender.com" className="btn-gold inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold">
                 <ExternalLink className="size-4" /> عرض مباشر
               </a>
             </div>

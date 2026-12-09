@@ -35,9 +35,9 @@ export function Hero(): ReactNode {
           {lang === "ar" ? "✦ متاح لمشاريع جديدة" : "✦ Available for new projects"}
         </p>
         <h1 dir="ltr" className="animate-in fade-in slide-in-from-bottom-6 duration-1000 font-display text-5xl leading-tight font-bold md:text-7xl lg:text-8xl">
-          <span className="text-gradient-gold">Oday Shkir</span>
+          <span className="text-gradient-gold">Oday Shuqair</span>
           <span className="mt-2 block text-3xl font-medium text-foreground/90 md:text-5xl">
-            {lang === "ar" ? "مطور ويب متكامل" : "Full-Stack Developer"}
+            {lang === "ar" ? "مطور ويب " : "web Developer"}
           </span>
         </h1>
         <p className="animate-in fade-in duration-1000 mx-auto mt-8 max-w-2xl text-lg text-muted-foreground md:text-xl">

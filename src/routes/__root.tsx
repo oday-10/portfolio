@@ -79,10 +79,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Oday Shuqair " },
-      { name: "description", content: "Portfolio of Oday Shuqair, web Developer ." },
-      { property: "og:title", content: "Oday Shuqair — Oday Shuqair Developer" },
-      { property: "og:description", content: "Portfolio of Oday Shuqair, web Developer ." },
+      { title: "Oday shkir " },
+      { name: "description", content: "Portfolio of Oday shkir, web Developer ." },
+      { property: "og:title", content: "Oday shkir — Oday shkir Developer" },
+      { property: "og:description", content: "Portfolio of Oday shkir, web Developer ." },
       { property: "og:type", content: "website" },
     ],
     links: [

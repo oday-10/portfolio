@@ -29,7 +29,7 @@ export function Footer(): ReactNode {
 
       <p>
         {lang === "ar" ? (
-          <>صُمّم وطُوّر بشغف بواسطة <span dir="ltr" className="font-display text-primary">Oday Shuqair</span> © 2026</>
+          <>صُمّم وطُوّر بشغف بواسطة <span dir="ltr" className="font-display text-primary">Oday shkir</span> © 2026</>
         ) : (
           <>Designed & built with passion by <span dir="ltr" className="font-display text-primary">Oday Shkir</span> © 2026</>
         )}
